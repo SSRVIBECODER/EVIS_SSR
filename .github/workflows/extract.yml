@@ -1,4 +1,4 @@
-name: Extract EVIS ZIP
+name: Extract EVIS Project
 
 on:
   workflow_dispatch:
@@ -13,28 +13,22 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Locate and extract ZIP
+      - name: Extract EVIS archive
         run: |
-          ls -lah
-          ZIP=$(find . -maxdepth 1 -iname "*.zip" -type f | head -n 1)
+          mkdir -p EVIS
+          tar -xzf EVIS_COMPLETE.tar.gz -C EVIS
+          ls -lah EVIS/
 
-          if [ -z "$ZIP" ]; then
-            echo "ERROR: No ZIP file found"
-            exit 1
-          fi
-
-          echo "Extracting $ZIP"
-          unzip -t "$ZIP"
-          unzip -n "$ZIP" -d EVIS
-
-      - name: Commit extracted files
+      - name: Commit extracted project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add EVIS/
+
           if git diff --cached --quiet; then
             echo "No new files to commit"
           else
-            git commit -m "Extract EVIS project"
+            git commit -m "Upload complete EVIS project"
             git push
           fi
