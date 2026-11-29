@@ -1,0 +1,502 @@
+
+/* ==========================================
+   EVIS — PREMIUM METALLIC DESIGN SYSTEM
+   ========================================== */
+
+:root {
+    --background: #080e12;
+    --panel: #151e24;
+    --mint: #91f5c4;
+    --mint-bright: #35efa4;
+    --text: #edf3f5;
+    --muted: #a0adb5;
+    --border: rgba(192, 211, 220, 0.22);
+
+    --metal-surface:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.015) 0px,
+            transparent 1px,
+            transparent 3px
+        ),
+        linear-gradient(
+            145deg,
+            #303b43 0%,
+            #1b252c 25%,
+            #10191f 55%,
+            #202c33 100%
+        );
+
+    --metal-border: rgba(188, 207, 218, 0.35);
+}
+
+/* GLOBAL METALLIC BACKGROUND */
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 15% 0%,
+            rgba(130, 155, 170, 0.14),
+            transparent 45%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.012) 0px,
+            transparent 1px,
+            transparent 4px
+        ),
+        linear-gradient(
+            135deg,
+            #202a31,
+            #080e12 55%,
+            #18232a
+        );
+
+    color: var(--text);
+}
+
+/* PREMIUM NAVIGATION BAR */
+
+.topbar {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.025) 0px,
+            transparent 1px,
+            transparent 3px
+        ),
+        linear-gradient(
+            180deg,
+            #39454e 0%,
+            #222c34 12%,
+            #11191f 55%,
+            #1d282f 100%
+        );
+
+    border-bottom: 1px solid var(--metal-border);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 5px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* Original EVIS logo remains unchanged */
+
+/* METALLIC SIDE PANELS */
+
+.journey-panel,
+.intelligence-panel,
+#vehicleStatusPanel[data-state="maximized"] {
+    background: var(--metal-surface);
+
+    border: 1px solid var(--metal-border);
+    border-radius: 14px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 1px 0 0 rgba(255, 255, 255, 0.06),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.8),
+        0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* MAP FRAME */
+
+.map-panel {
+    border: 1px solid var(--metal-border);
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 0, 0, 0.2),
+        0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* METALLIC INPUT FIELDS */
+
+.location-field {
+    background: linear-gradient(
+        180deg,
+        #10171d,
+        #1c282f
+    );
+
+    border: 1px solid rgba(175, 195, 208, 0.28);
+
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.location-field:focus-within {
+    border-color: var(--mint);
+
+    box-shadow:
+        0 0 12px rgba(145, 245, 196, 0.12);
+}
+
+/* METALLIC CONTROL BUTTONS */
+
+.map-toolbar button,
+.map-controls button,
+.vehicle-panel-controls button,
+.swap-button {
+    background: linear-gradient(
+        180deg,
+        #3a474f,
+        #202c34 45%,
+        #111a20
+    );
+
+    color: var(--text);
+
+    border: 1px solid var(--metal-border);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 3px 8px rgba(0, 0, 0, 0.3);
+
+    transition:
+        background 250ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.map-toolbar button:hover,
+.map-controls button:hover,
+.vehicle-panel-controls button:hover,
+.swap-button:hover {
+    border-color: var(--mint);
+    color: var(--mint);
+
+    box-shadow:
+        0 0 12px rgba(145, 245, 196, 0.15);
+}
+
+/* PREMIUM MINT ACTION BUTTONS */
+
+.primary-button,
+.start-button {
+    background: linear-gradient(
+        180deg,
+        #c2ffe3 0%,
+        #91f5c4 20%,
+        #42dba0 65%,
+        #23966d 100%
+    );
+
+    color: #071b15;
+
+    border: 1px solid #a9ffda;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 4px 15px rgba(53, 239, 164, 0.16);
+
+    font-weight: 700;
+}
+
+/* VEHICLE TELEMETRY CARDS */
+
+.metric-card,
+.tyre-reading,
+.route-card,
+.prediction-section {
+    background: linear-gradient(
+        145deg,
+        #29353d,
+        #141e25 65%,
+        #1c282f
+    );
+
+    border: 1px solid rgba(175, 195, 208, 0.22);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* PREMIUM BATTERY GAUGE */
+
+.battery-card {
+    background:
+        radial-gradient(
+            ellipse at 25% 80%,
+            rgba(53, 239, 164, 0.1),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #29363e,
+            #10191f
+        );
+
+    border: 1px solid var(--metal-border);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 5px 15px rgba(0, 0, 0, 0.25);
+}
+
+.gauge-track {
+    stroke: #3a484f;
+}
+
+#batteryFill.gauge-progress {
+    stroke: var(--mint);
+
+    filter: drop-shadow(
+        0 0 5px rgba(145, 245, 196, 0.4)
+    );
+}
+
+/* AI RECOMMENDATION CARD */
+
+.recommendation-card {
+    background: linear-gradient(
+        135deg,
+        #203a34,
+        #14231f
+    );
+
+    border: 1px solid rgba(145, 245, 196, 0.3);
+}
+
+/* TYPOGRAPHY */
+
+.panel-heading h1,
+.panel-heading h2 {
+    color: #f0f4f7;
+    letter-spacing: -0.8px;
+}
+
+.eyebrow {
+    color: var(--mint);
+    letter-spacing: 2px;
+}
+
+.metric-card strong,
+.tyre-reading strong {
+    font-variant-numeric: tabular-nums;
+}
+
+/* END OF EVIS METALLIC SKIN */
+
+/* =========================================
+   EVIS PREMIUM LOCATION SUGGESTIONS
+   ========================================= */
+
+.location-field {
+    position: relative;
+    overflow: visible;
+}
+
+.location-field:focus-within {
+    border-color: #91f5c4;
+    box-shadow: 0 0 0 3px rgba(145, 245, 196, 0.07);
+}
+
+.location-suggestions {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 500;
+
+    padding: 5px;
+
+    background: linear-gradient(
+        145deg,
+        #26323b,
+        #141e25
+    );
+
+    border: 1px solid rgba(190, 215, 225, 0.22);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+    max-height: 280px;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #43565f transparent;
+
+    animation: suggestionReveal 180ms ease-out;
+}
+
+.location-suggestions[hidden] {
+    display: none !important;
+}
+
+.location-suggestion {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+
+    width: 100%;
+    padding: 13px 25px 13px 42px;
+
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+
+    text-align: left;
+    font-family: inherit;
+    color: #edf3f5;
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.location-suggestion::before {
+    content: "";
+    position: absolute;
+
+    left: 13px;
+    top: 19px;
+
+    width: 12px;
+    height: 12px;
+
+    border: 2px solid #91f5c4;
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+}
+
+.location-suggestion::after {
+    content: "↖";
+    position: absolute;
+    right: 10px;
+    top: 16px;
+
+    color: #80939f;
+    font-size: 14px;
+}
+
+.location-suggestion strong {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.location-suggestion small {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #9aadb8;
+}
+
+.location-suggestion:hover,
+.location-suggestion:focus-visible {
+    background: rgba(145, 245, 196, 0.09);
+    color: #91f5c4;
+}
+
+.location-suggestion + .location-suggestion {
+    border-top: 1px solid rgba(190, 215, 225, 0.06);
+}
+
+@keyframes suggestionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .location-suggestions {
+        animation: none;
+    }
+}
+
+/* EVIS Charging Station Markers */
+
+.ev-charger-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    background: #e9bd75;
+    color: #10191f;
+
+    border: 2px solid #fff0ce;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 12px rgba(233, 189, 117, 0.8),
+        0 0 25px rgba(233, 189, 117, 0.3);
+
+    cursor: pointer;
+    z-index: 5;
+}
+
+.ev-charger-marker:hover {
+    background: #fff0ce;
+    box-shadow: 0 0 22px #e9bd75;
+    z-index: 10;
+}
+
+.ev-charger-marker svg {
+    width: 17px;
+    height: 17px;
+    pointer-events: none;
+}
+
+.maplibregl-popup-content {
+    background: #1b252c;
+    color: #edf3f5;
+    border: 1px solid #52636e;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.ev-charger-popup h3 {
+    color: #e9bd75;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.ev-charger-popup p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #bdcbd4;
+}
+
+.maplibregl-popup-close-button {
+    color: white;
+    font-size: 20px;
+}
+/* Detailed charging markers at city zoom */
+
+#map.charger-detail-mode .ev-charger-marker {
+    width: 26px !important;
+    height: 26px !important;
+    background: #e9bd75 !important;
+    color: #10191f !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px rgba(233, 189, 117, 0.25) !important;
+}
+
+#map.charger-detail-mode .ev-charger-marker svg {
+    display: block !important;
+    width: 15px;
+    height: 15px;
+}

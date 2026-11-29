@@ -1,0 +1,573 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EVIS — Intelligence in Motion</title>
+    <meta name="description" content="Intelligent battery monitoring, charging optimization and energy-efficient mobility.">
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/unified-search.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/overview.css') }}">
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/unified-search.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/overview.js') }}" defer></script>
+</head>
+
+<body>
+
+    <!-- EVIS Opening Animation -->
+    <div class="intro-screen" id="introScreen" hidden>
+        <div class="intro-logo">EVIS<span>.</span></div>
+        <p>Intelligence in Motion</p>
+    </div>
+
+    <!-- Cinematic Homepage -->
+    <section class="hero" id="home">
+
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+
+        <!-- Navigation -->
+        <header class="navbar">
+
+            <a href="/" class="brand">
+                <svg class="brand-symbol" viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M23 2H45L29 18H20L5 46L13 21Z"
+                          fill="currentColor"/>
+                </svg>
+
+                <div class="brand-text">
+                    <span class="brand-name">EVIS</span>
+                    <span class="brand-caption">
+                        EV Smart Intelligence System
+                    </span>
+                </div>
+            </a>
+
+            <nav class="nav-links" aria-label="Main navigation">
+
+                <a href="#home" class="nav-link active">Home</a>
+
+         <a class="nav-link" href="{{ url_for('navigate') }}">
+    <i data-lucide="navigation"></i>
+    Navigate
+</a>
+
+                <a class="nav-link" href="{{ url_for('dashboard') }}">
+                    Dashboard
+                </a>
+
+                <a class="nav-link" href="{{ url_for('insights') }}">
+                    Insights
+                </a>
+
+                <a href="#about" class="nav-link">About</a>
+
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-button" id="openUnifiedSearch" aria-label="Search EVIS" aria-haspopup="dialog">
+                    <i data-lucide="search"></i>
+                </button>
+
+                <a class="icon-button notification-button"
+                   aria-label="Notifications" href="{{ url_for('notifications') }}">
+                    <i data-lucide="bell"></i>
+                </a>
+
+                <a class="profile-button" aria-label="User profile" href="{{ url_for('profile') }}">
+                    <i data-lucide="user-round"></i>
+                </a>
+
+                <button class="mobile-menu-button" id="mobileMenu"
+                        aria-label="Toggle navigation" aria-expanded="false">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+
+        </header>
+
+        <!-- Main Hero Content -->
+        <main class="hero-content">
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    ELECTRIC MOBILITY INTELLIGENCE
+                </div>
+
+                <h1>
+                    Intelligence<br>
+                    in <span>Motion.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Battery health, smarter charging and energy-optimal
+                    routing for a more efficient EV experience.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a class="primary-button" href="{{ url_for('dashboard') }}">
+                        Launch Dashboard
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                    <button class="secondary-button" id="overviewButton">
+                        <i data-lucide="play"></i>
+                        Watch Overview
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Vehicle Telemetry Panel -->
+            <aside class="vehicle-status">
+
+                <div class="status-header">
+                    <h2>Vehicle Status</h2>
+
+                    <span class="connection-status">
+                        <span class="status-dot"></span>
+                        Simulation
+                    </span>
+                </div>
+
+                <div class="status-content">
+                    <div class="vehicle-visual">
+                        <img
+                            src="{{ url_for('static', filename='images/vehicle-wireframe.png.png') }}"
+                            alt="Illustrative electric SUV battery architecture"
+                            onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+                        >
+                        <div class="vehicle-fallback" hidden aria-label="Electric SUV architecture unavailable">
+                            <svg viewBox="0 0 320 150" role="img" aria-label="Fallback electric SUV silhouette">
+                                <path d="M43 105h234l-18-34-45-25H112L70 61 43 105Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                                <path d="M82 107h156M112 67l12 38M214 49l-13 56" fill="none" stroke="currentColor" stroke-width="2"/>
+                                <rect x="108" y="101" width="104" height="18" rx="7" fill="rgba(159,245,201,.14)" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="76" cy="108" r="23" fill="#10191e" stroke="currentColor" stroke-width="3"/>
+                                <circle cx="244" cy="108" r="23" fill="#10191e" stroke="currentColor" stroke-width="3"/>
+                                <circle cx="76" cy="108" r="8" fill="#9ff5c9"/>
+                                <circle cx="244" cy="108" r="8" fill="#9ff5c9"/>
+                            </svg>
+                            <span>Illustrative architecture</span>
+                        </div>
+
+                        <div class="battery-architecture" aria-hidden="true">
+                            <span class="battery-module module-a"></span>
+                            <span class="battery-module module-b"></span>
+                            <span class="battery-module module-c"></span>
+                            <span class="battery-module module-d"></span>
+                        </div>
+                    </div>
+
+                    <div class="vehicle-metrics">
+                        <div class="metric">
+                            <span>SOC</span>
+                            <strong id="socValue" data-value="84" data-suffix="%">84%</strong>
+                            <div class="metric-track" aria-hidden="true"><span style="--metric-progress:84%"></span></div>
+                        </div>
+
+                        <div class="metric">
+                            <span>Range</span>
+                            <strong><span id="rangeValue" data-value="342">342</span> <small>km</small></strong>
+                            <div class="metric-track" aria-hidden="true"><span style="--metric-progress:76%"></span></div>
+                        </div>
+
+                        <div class="metric">
+                            <span>Health</span>
+                            <strong id="healthValue" data-value="96" data-suffix="%">96%</strong>
+                            <div class="metric-track" aria-hidden="true"><span style="--metric-progress:96%"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-footer">
+                    Illustrative vehicle telemetry · Simulation
+                </div>
+
+            </aside>
+
+        </main>
+
+        <!-- Scroll Indicator -->
+        <a href="#solutions" class="scroll-indicator">
+            <i data-lucide="mouse"></i>
+            <span>Scroll</span>
+            <i data-lucide="chevron-down"></i>
+        </a>
+
+        <!-- Core Intelligence Tools -->
+        <section class="feature-grid" id="solutions"
+                 aria-label="EVIS intelligence tools">
+
+            <a class="feature-card" id="battery" href="{{ url_for('mobility_tools') }}?tool=range">
+                <div class="feature-icon">
+                    <i data-lucide="battery-charging"></i>
+                </div>
+                <div class="feature-copy">
+                    <div class="feature-heading-row">
+                        <h3>Battery Intelligence</h3>
+                        <span class="feature-status available">IN NAVIGATE</span>
+                    </div>
+                    <p>Review state of charge, battery health and estimated range, with journey battery feasibility.</p>
+                    <div class="feature-tags">
+                        <span>SOC &amp; health</span>
+                        <span>Range estimate</span>
+                        <span>Simulated data</span>
+                    </div>
+                    <span class="feature-action">EXPLORE BATTERY TOOLS <span aria-hidden="true">↗</span></span>
+                </div>
+                <i class="feature-arrow" data-lucide="chevron-right"></i>
+            </a>
+
+            <a class="feature-card" id="charging" href="{{ url_for('mobility_tools') }}?tool=charging">
+                <div class="feature-icon">
+                    <i data-lucide="zap"></i>
+                </div>
+                <div class="feature-copy">
+                    <div class="feature-heading-row">
+                        <h3>Charging Intelligence</h3>
+                        <span class="feature-status available">IN NAVIGATE</span>
+                    </div>
+                    <p>Search 648 local station records and review connector details when recorded.</p>
+                    <div class="feature-tags">
+                        <span>Station discovery</span>
+                        <span>Connector details</span>
+                        <span>Availability unverified</span>
+                    </div>
+                    <span class="feature-action">EXPLORE CHARGING TOOLS <span aria-hidden="true">↗</span></span>
+                </div>
+                <i class="feature-arrow" data-lucide="chevron-right"></i>
+            </a>
+
+            <a class="feature-card" id="routing" href="{{ url_for('mobility_tools') }}?tool=routing">
+                <div class="feature-icon">
+                    <i data-lucide="map-pin"></i>
+                </div>
+                <div class="feature-copy">
+                    <div class="feature-heading-row">
+                        <h3>Smart Routing</h3>
+                        <span class="feature-status available">IN NAVIGATE</span>
+                    </div>
+                    <p>Compare available road routes and review battery feasibility and possible charging stops.</p>
+                    <div class="feature-tags">
+                        <span>Route alternatives</span>
+                        <span>Battery context</span>
+                        <span>Charging options</span>
+                    </div>
+                    <span class="feature-action">PLAN A JOURNEY <span aria-hidden="true">↗</span></span>
+                </div>
+                <i class="feature-arrow" data-lucide="chevron-right"></i>
+            </a>
+
+            <button class="feature-card" id="fleet" data-module="fleet">
+                <div class="feature-icon">
+                    <i data-lucide="layers"></i>
+                </div>
+                <div class="feature-copy">
+                    <div class="feature-heading-row">
+                        <h3>Fleet Operations</h3>
+                        <span class="feature-status planned">PLANNED</span>
+                    </div>
+                    <p>Multi-vehicle monitoring and fleet optimization are planned; fleet dashboards are not available yet.</p>
+                    <div class="feature-tags">
+                        <span>Fleet overview</span>
+                        <span>Utilization insights</span>
+                        <span>Coming soon</span>
+                    </div>
+                    <span class="feature-action">VIEW MODULE STATUS</span>
+                </div>
+                <i class="feature-arrow" data-lucide="chevron-right"></i>
+            </button>
+
+        </section>
+
+    </section>
+
+    <!-- Stakeholder Section -->
+    <section class="stakeholder-section" id="stakeholders">
+
+        <div class="stakeholder-heading">
+            <div class="eyebrow">
+                BUILT FOR EVERY STAKEHOLDER
+            </div>
+
+            <h2>
+                Three Perspectives.<br>
+                One Intelligent Platform.
+            </h2>
+        </div>
+
+        <div class="stakeholder-grid">
+
+            <button class="stakeholder-card selected" data-role="owner">
+                <div class="stakeholder-icons">
+                    <i data-lucide="user-round"></i>
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+                <h3>EV Owner</h3>
+                <p>Your EV, smarter and more efficient.</p>
+            </button>
+
+            <button class="stakeholder-card" data-role="engineer">
+                <div class="stakeholder-icons">
+                    <i data-lucide="code-xml"></i>
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+                <h3>Automotive Engineer</h3>
+                <p>Analyze, simulate and optimize EV performance.</p>
+            </button>
+
+            <button class="stakeholder-card" data-role="fleet">
+                <div class="stakeholder-icons">
+                    <i data-lucide="truck"></i>
+                    <i data-lucide="arrow-up-right"></i>
+                </div>
+                <h3>Fleet Operator</h3>
+                <p>Manage multiple EVs with real-time intelligence.</p>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- EVIS cinematic overview -->
+    <dialog class="overview-modal" id="overviewModal" aria-label="EVIS product overview">
+        <div class="overview-shell">
+            <header class="overview-topbar">
+                <a class="overview-wordmark" href="/" aria-label="EVIS home">EVIS<span>.</span></a>
+                <div class="overview-top-actions">
+                    <button class="overview-skip" id="skipOverview" type="button">Skip overview</button>
+                    <button class="overview-icon-button" id="closeOverview" type="button" aria-label="Close overview">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="overview-scenes" id="overviewScenes">
+                <section class="overview-scene scene-intro active" data-scene="0" aria-hidden="false">
+                    <img class="overview-backdrop-image" src="{{ url_for('static', filename='images/hero-suv.png') }}" alt="Electric SUV on a mountain road" data-overview-image>
+                    <div class="overview-scene-shade"></div>
+                    <div class="overview-copy intro-copy">
+                        <span class="overview-eyebrow">ELECTRIC MOBILITY INTELLIGENCE</span>
+                        <div class="overview-monogram">EVIS<span>.</span></div>
+                        <h1>Intelligence<br>in <em>Motion.</em></h1>
+                        <p>A considered view of the intelligence behind every electric journey.</p>
+                    </div>
+                    <span class="overview-scene-note">EVIS · CONFIGURE 2026</span>
+                </section>
+
+                <section class="overview-scene scene-battery" data-scene="1" aria-hidden="true">
+                    <div class="overview-copy">
+                        <span class="overview-eyebrow">01 / BATTERY INTELLIGENCE</span>
+                        <h2>Know your energy.<br><em>Move with confidence.</em></h2>
+                        <p>Battery status and range estimates, brought together for a clearer picture of the journey ahead.</p>
+                        <span class="overview-disclaimer">Illustrative metrics · simulated vehicle data</span>
+                    </div>
+                    <div class="battery-showcase">
+                        <div class="battery-image-wrap">
+                            <img src="{{ url_for('static', filename='images/vehicle-wireframe.png.png') }}" alt="Illustrative electric SUV battery architecture" data-overview-image>
+                            <div class="battery-image-fallback" hidden aria-label="Vehicle image unavailable">
+                                <span class="fallback-car">EV</span><small>Illustrative vehicle architecture</small>
+                            </div>
+                        </div>
+                        <div class="overview-gauge">
+                            <svg viewBox="0 0 180 180" role="img" aria-label="Illustrative battery charge gauge">
+                                <circle class="gauge-track" cx="90" cy="90" r="77"></circle>
+                                <circle class="gauge-value" cx="90" cy="90" r="77"></circle>
+                            </svg>
+                            <div class="gauge-label"><strong>84<span>%</span></strong><small>STATE OF CHARGE</small></div>
+                        </div>
+                        <div class="battery-stats">
+                            <div><span>Battery health</span><strong>96<small>%</small></strong></div>
+                            <div><span>Estimated range</span><strong>342<small> km</small></strong></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="overview-scene scene-navigation" data-scene="2" aria-hidden="true">
+                    <div class="overview-copy">
+                        <span class="overview-eyebrow">02 / SMART NAVIGATION</span>
+                        <h2>More than a route.<br><em>A journey in context.</em></h2>
+                        <p>Explore route geometry with range-aware context and a considered charging detour.</p>
+                        <span class="overview-disclaimer">Illustrative route visualization · not live directions</span>
+                        <div class="mobility-tool-list" aria-label="Mobility tools">
+                            <a class="mobility-tool-card" href="{{ url_for('mobility_tools') }}?tool=range">
+                                <span class="mobility-tool-heading"><strong>Range Estimator</strong><em>OPEN TOOL ↗</em></span>
+                                <small>Estimates remaining range from simulated battery inputs.</small>
+                            </a>
+                            <a class="mobility-tool-card" href="{{ url_for('mobility_tools') }}?tool=charging">
+                                <span class="mobility-tool-heading"><strong>Charging Planner</strong><em>OPEN TOOL ↗</em></span>
+                                <small>Reviews recorded stations and a simulated charging plan.</small>
+                            </a>
+                            <a class="mobility-tool-card" href="{{ url_for('mobility_tools') }}?tool=routing">
+                                <span class="mobility-tool-heading"><strong>Route Optimizer</strong><em>OPEN TOOL ↗</em></span>
+                                <small>Compares available road routes with EV journey context.</small>
+                            </a>
+                            <a class="mobility-tool-card" href="{{ url_for('mobility_tools') }}?tool=simulation">
+                                <span class="mobility-tool-heading"><strong>EV Simulator</strong><em>OPEN TOOL ↗</em></span>
+                                <small>Demonstrates simulated vehicle movement and telemetry.</small>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="route-showcase" aria-label="Illustrative energy-aware route diagram">
+                        <svg class="route-map-lines" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                            <path class="map-road road-a" d="M-20 100 C120 155 115 24 250 65 S400 170 520 80 630 45 740 110"/>
+                            <path class="map-road road-b" d="M5 360 C120 280 140 370 250 285 S410 240 510 315 640 360 740 270"/>
+                            <path class="map-road road-c" d="M100 -20 C180 90 255 92 300 175 S280 315 380 450"/>
+                            <path class="route-underlay" d="M90 315 C150 260 195 275 270 215 S380 165 440 210 C500 255 530 180 630 112"/>
+                            <path class="route-line" d="M90 315 C150 260 195 275 270 215 S380 165 440 210 C500 255 530 180 630 112"/>
+                            <path class="charging-detour" d="M270 215 C300 275 360 295 405 260"/>
+                            <circle class="route-point origin-point" cx="90" cy="315" r="8"/>
+                            <circle class="route-point destination-point" cx="630" cy="112" r="8"/>
+                            <circle class="charger-point" cx="405" cy="260" r="10"/>
+                            <g class="route-vehicle"><circle r="13"/><path d="m-4 0 3 4 7-8"/></g>
+                        </svg>
+                        <div class="route-label label-origin">ORIGIN</div>
+                        <div class="route-label label-destination">DESTINATION</div>
+                        <div class="route-label label-charger">CHARGING OPTION</div>
+                        <div class="route-energy-chip"><span></span> Energy-aware journey</div>
+                    </div>
+                </section>
+
+                <section class="overview-scene scene-charging" data-scene="3" aria-hidden="true">
+                    <div class="overview-copy">
+                        <span class="overview-eyebrow">03 / CHARGING INTELLIGENCE</span>
+                        <h2>Find the right stop.<br><em>Keep moving.</em></h2>
+                        <p>Search a local snapshot of charging locations and review station details where recorded.</p>
+                        <span class="overview-disclaimer">Station records are not live availability data</span>
+                    </div>
+                    <div class="charging-showcase">
+                        <div class="station-count"><strong>648</strong><span>mapped station records</span><small>Local OpenStreetMap snapshot</small></div>
+                        <div class="station-map-art" aria-label="Illustrative charging station map">
+                            <div class="station-road road-one"></div><div class="station-road road-two"></div><div class="station-road road-three"></div>
+                            <span class="station-pin pin-one">ϟ</span><span class="station-pin pin-two">ϟ</span><span class="station-pin pin-three">ϟ</span>
+                            <span class="station-pin pin-four">ϟ</span><span class="station-pin pin-five">ϟ</span>
+                            <div class="station-map-caption">RECORDED LOCATIONS · NOT LIVE</div>
+                        </div>
+                        <div class="charging-info-row">
+                            <div><span>Recorded connectors</span><strong>CCS2 · Type 2 · CHAdeMO*</strong></div>
+                            <div><span>Illustrative charge estimate</span><strong>18 kWh · about 40 min*</strong></div>
+                            <small class="charging-estimate-note">*Connector data is station-specific when recorded. Duration uses the simulator's 30 kW / 90% efficiency assumptions.</small>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="overview-scene scene-connected" data-scene="4" aria-hidden="true">
+                    <div class="overview-copy">
+                        <span class="overview-eyebrow">04 / CONNECTED INTELLIGENCE</span>
+                        <h2>Signals become<br><em>useful insight.</em></h2>
+                        <p>A transparent view of the current simulator and the integrations that remain planned.</p>
+                    </div>
+                    <div class="architecture-flow">
+                        <article class="architecture-node verified-node">
+                            <span class="node-index">01</span><span class="node-icon">EV</span>
+                            <strong>EVIS telemetry simulator</strong>
+                            <small>Local simulated data · endpoint available</small>
+                            <span class="node-status">VERIFIED IN PROJECT</span>
+                        </article>
+                        <span class="architecture-link"><i></i></span>
+                        <article class="architecture-node planned-node">
+                            <span class="node-index">02</span><span class="node-icon">C</span>
+                            <strong>Condense EV Battery Simulator</strong>
+                            <small>External integration · not verified</small>
+                            <span class="node-status">PLANNED</span>
+                        </article>
+                        <span class="architecture-link"><i></i></span>
+                        <article class="architecture-node planned-node">
+                            <span class="node-index">03</span><span class="node-icon">K</span>
+                            <strong>Apache Kafka</strong>
+                            <small>Configuration exists · connection not verified</small>
+                            <span class="node-status">PLANNED / UNVERIFIED</span>
+                        </article>
+                        <span class="architecture-link"><i></i></span>
+                        <article class="architecture-node evis-node">
+                            <span class="node-index">04</span><span class="node-icon">✦</span>
+                            <strong>EVIS intelligence</strong>
+                            <small>Vehicle overview and mobility experience</small>
+                            <span class="node-status">APPLICATION</span>
+                        </article>
+                        <p class="architecture-note">No live Kafka stream or Condense connection is claimed in this walkthrough.</p>
+                    </div>
+                </section>
+
+                <section class="overview-scene scene-future" data-scene="5" aria-hidden="true">
+                    <img class="overview-backdrop-image outro-image" src="{{ url_for('static', filename='images/hero-suv.png') }}" alt="Electric SUV at dusk" data-overview-image>
+                    <div class="overview-scene-shade outro-shade"></div>
+                    <div class="overview-copy outro-copy">
+                        <span class="overview-eyebrow">THE FUTURE OF MOBILITY</span>
+                        <div class="outro-mark">EVIS<span>.</span></div>
+                        <h2>Intelligence<br>in <em>Motion.</em></h2>
+                        <p>Make your next journey a smarter one.</p>
+                        <a class="overview-launch" href="{{ url_for('navigate') }}">Launch EVIS <span>→</span></a>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="overview-controls">
+                <div class="overview-progress" id="overviewProgress" aria-label="Overview timeline">
+                    <button type="button" class="progress-segment" data-go-to="0" aria-label="Go to scene 1"><span></span></button>
+                    <button type="button" class="progress-segment" data-go-to="1" aria-label="Go to scene 2"><span></span></button>
+                    <button type="button" class="progress-segment" data-go-to="2" aria-label="Go to scene 3"><span></span></button>
+                    <button type="button" class="progress-segment" data-go-to="3" aria-label="Go to scene 4"><span></span></button>
+                    <button type="button" class="progress-segment" data-go-to="4" aria-label="Go to scene 5"><span></span></button>
+                    <button type="button" class="progress-segment" data-go-to="5" aria-label="Go to scene 6"><span></span></button>
+                </div>
+                <div class="overview-control-row">
+                    <div class="overview-playback">
+                        <button class="overview-control" id="overviewPrevious" type="button" aria-label="Previous scene">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 5-12 7 12 7V5ZM5 5v14"/></svg>
+                        </button>
+                        <button class="overview-control overview-play" id="overviewPlayPause" type="button" aria-label="Pause overview">
+                            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+                            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z"/></svg>
+                        </button>
+                        <button class="overview-control" id="overviewNext" type="button" aria-label="Next scene">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 12 7-12 7V5Zm13 0v14"/></svg>
+                        </button>
+                        <button class="overview-control overview-restart" id="overviewRestart" type="button" aria-label="Restart overview">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8m0-5v5h5"/></svg>
+                        </button>
+                    </div>
+                    <div class="overview-time"><span id="overviewSceneTitle">Intelligence in Motion</span><span><b id="overviewElapsed">00:00</b> / 00:40</span></div>
+                    <span class="overview-fullscreen-label">ESC TO CLOSE</span>
+                </div>
+            </footer>
+        </div>
+    </dialog>
+
+    <!-- Module Feedback -->
+    <div class="toast" id="toast" role="status" hidden></div>
+
+    <!-- Page Transition Layer -->
+    <div class="page-transition" id="pageTransition" hidden></div>
+
+    <!-- Footer -->
+    <footer class="footer" id="about">
+        <div class="footer-brand">
+            <strong>EVIS.</strong>
+            <p>Intelligence in Motion.</p>
+        </div>
+
+        <p>EV Smart Intelligence System</p>
+        <p>&copy; 2026 EVIS</p>
+    </footer>
+
+</body>
+</html>

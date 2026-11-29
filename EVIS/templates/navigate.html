@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- EVIS MapLibre Map Engine -->
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+/>
+
+<script
+    src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"
+    defer>
+</script>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EVIS | Intelligent Navigation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/navigate.css') }}">
+          
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/metallic.css') }}">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/unified-search.css') }}">
+
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+            defer></script>
+
+    <script src="{{ url_for('static', filename='js/navigate.js') }}"
+            defer></script>
+    <script src="{{ url_for('static', filename='js/unified-search.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+
+    <header class="topbar">
+
+        <a href="{{ url_for('home') }}" class="brand">
+            EVIS<span>.</span>
+        </a>
+
+        <nav class="top-navigation">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('navigate') }}" class="active">
+                Navigate
+            </a>
+        </nav>
+
+        <div class="connection-status" id="connectionStatus">
+            <span class="status-dot"></span>
+            Simulation mode
+        </div>
+
+        <button class="unified-search-trigger" id="openUnifiedSearch"
+                type="button" aria-label="Search EVIS" aria-haspopup="dialog">
+            <i data-lucide="search"></i>
+        </button>
+
+    </header>
+
+    <!-- MAIN NAVIGATION WORKSPACE -->
+
+    <main class="navigation-workspace">
+
+        <!-- LEFT PANEL -->
+
+        <aside class="journey-panel">
+
+            <div class="panel-heading">
+                <span class="eyebrow">EVIS GPS</span>
+                <h1>Plan your journey</h1>
+                <p>Intelligent routes for electric mobility.</p>
+            </div>
+
+            <form id="journeyForm">
+
+                <div class="location-field">
+                    <i data-lucide="circle-dot"></i>
+
+                    <input type="text"
+                           id="origin"
+                           placeholder="Choose starting location"
+                           required>
+
+                    <button type="button"
+                            id="currentLocation"
+                            aria-label="Use current location">
+                        <i data-lucide="locate-fixed"></i>
+                    </button>
+                </div>
+
+                <button type="button"
+                        id="swapLocations"
+                        class="swap-button"
+                        aria-label="Swap locations">
+                    <i data-lucide="arrow-down-up"></i>
+                </button>
+
+                <div class="location-field">
+                    <i data-lucide="map-pin"></i>
+
+                    <input type="text"
+                           id="destination"
+                           placeholder="Choose destination"
+                           required>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    <i data-lucide="route"></i>
+                    Find intelligent routes
+                </button>
+
+            </form>
+
+            <!-- ROUTE PREFERENCES -->
+
+            <section class="route-preferences">
+
+                <h3>Route preferences</h3>
+
+                <label>
+                    <input type="checkbox" id="preferEco" checked>
+                    Prefer EV-friendly routes
+                </label>
+
+                <label>
+                    <input type="checkbox" id="autoCharging" checked>
+                    Plan charging stops automatically
+                </label>
+
+                <label>
+                    <input type="checkbox" id="avoidTolls">
+                    Avoid toll roads
+                </label>
+
+            </section>
+
+            <!-- ROUTE RESULTS -->
+
+            <section class="route-results">
+
+                <h3>Available routes</h3>
+
+                <div id="routeList">
+
+                    <div class="empty-state">
+                        <i data-lucide="route"></i>
+                        Enter your destination to compare routes.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <button id="startNavigation"
+                    class="start-button"
+                    disabled>
+
+                <i data-lucide="navigation"></i>
+                Start navigation
+
+            </button>
+
+        </aside>
+
+
+        <!-- CENTER MAP PANEL -->
+
+        <section class="map-panel">
+
+            <div id="map"
+                 data-satellite-tile-url="{{ satellite_tile_url }}"
+                 data-satellite-attribution="{{ satellite_attribution }}"
+                 data-traffic-tile-url="{{ traffic_tile_url }}"
+                 data-traffic-attribution="{{ traffic_attribution }}">
+
+                <div class="map-placeholder">
+                    <i data-lucide="map"></i>
+                    <h2>EVIS GPS</h2>
+                    <p>Map integration pending</p>
+                </div>
+
+            </div>
+
+            <!-- MAP FILTERS -->
+
+            <div class="map-toolbar">
+
+                <button id="showChargers" aria-pressed="false">
+                    <i data-lucide="zap"></i>
+                    EV chargers
+                </button>
+
+                <button id="showTraffic" aria-pressed="false">
+                    <i data-lucide="car-front"></i>
+                    Traffic
+                </button>
+
+                <button id="showSatellite" aria-pressed="false">
+                    <i data-lucide="satellite"></i>
+                    Satellite
+                </button>
+
+                <button id="showRange" aria-pressed="false">
+                    <i data-lucide="radar"></i>
+                    Reachable range
+                </button>
+
+            </div>
+
+            <div class="map-layer-information">
+                <div class="map-layer-notice" id="mapLayerNotice"
+                     role="status" aria-live="polite" hidden></div>
+                <aside class="range-legend" id="rangeLegend"
+                       aria-label="Approximate battery range" hidden>
+                    <div><i class="range-legend-estimated"></i><span>Estimated range</span><strong id="rangeLegendEstimated">-- km</strong></div>
+                    <div><i class="range-legend-safe"></i><span>Range with reserve</span><strong id="rangeLegendSafe">-- km</strong></div>
+                    <small>Approximate circular estimate · not road reachability</small>
+                </aside>
+            </div>
+
+            <!-- MAP CONTROLS -->
+
+            <div class="map-controls">
+
+                <button id="zoomIn" aria-label="Zoom in">
+                    <i data-lucide="plus"></i>
+                </button>
+
+                <button id="zoomOut" aria-label="Zoom out">
+                    <i data-lucide="minus"></i>
+                </button>
+
+                <button id="recenterMap" aria-label="Recenter map">
+                    <i data-lucide="locate-fixed"></i>
+                </button>
+
+                <button id="mapCompass" aria-label="Reset map orientation">
+                    <i data-lucide="compass"></i>
+                </button>
+
+            </div>
+
+            <!-- MAP LEGEND -->
+
+            <div class="map-legend">
+
+                <span>
+                    <i data-lucide="navigation"></i>
+                    Your vehicle
+                </span>
+
+                <span>
+                    <i data-lucide="zap"></i>
+                    Charging station
+                </span>
+
+                <span>
+                    <i data-lucide="leaf"></i>
+                    EV-friendly route
+                </span>
+
+            </div>
+
+            <!-- NAVIGATION INSTRUCTIONS -->
+
+            <div id="navigationInstructions" hidden>
+                <i data-lucide="navigation"></i>
+                <h3 id="nextInstruction"></h3>
+                <p id="instructionDistance"></p>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT INTELLIGENCE PANEL -->
+
+        
+<aside class="intelligence-panel"
+       id="vehicleStatusPanel"
+       data-state="normal">
+
+    <div class="vehicle-panel-controls">
+
+        <button id="minimizeVehiclePanel"
+                type="button"
+                title="Minimize vehicle status"
+                aria-label="Minimize vehicle status">
+            <i data-lucide="minus"></i>
+        </button>
+
+        <button id="openVehiclePanel"
+                type="button"
+                title="Open vehicle status"
+                aria-label="Open vehicle status">
+            <i data-lucide="panel-right-open"></i>
+        </button>
+
+        <button id="maximizeVehiclePanel"
+                type="button"
+                title="Maximize vehicle status"
+                aria-label="Maximize vehicle status">
+            <i data-lucide="maximize-2"></i>
+        </button>
+
+    </div>
+
+    <div class="panel-heading">
+
+        <span class="eyebrow">
+            EVIS INTELLIGENCE
+        </span>
+
+        <h2>Vehicle status</h2>
+
+        <p id="lastUpdated">
+            Awaiting telemetry
+        </p>
+
+    </div>
+
+
+            <!-- BATTERY -->
+
+        
+        <section class="battery-card">
+
+            <div class="battery-gauge">
+
+        <svg class="gauge-ring"
+             viewBox="0 0 160 150">
+
+            <path class="gauge-track"
+                  d="M 28 125 A 65 65 0 1 1 132 125"
+                  pathLength="100" />
+
+            <path id="batteryFill"
+                  class="gauge-progress"
+                  d="M 28 125 A 65 65 0 1 1 132 125"
+                  pathLength="100"
+                  stroke-dasharray="20 100" />
+
+        </svg>
+
+        <div class="gauge-content">
+
+            <i data-lucide="zap"></i>
+
+            <strong id="batteryValue">20%</strong>
+
+            <span>State of charge</span>
+
+        </div>
+
+    </div>
+
+    <div class="battery-details">
+
+        <div class="range-information">
+            <span>Estimated range</span>
+            <strong id="rangeValue">30 km</strong>
+        </div>
+
+        <div class="range-information">
+            <span>Range with reserve</span>
+            <strong id="safeRangeValue">22.5 km</strong>
+        </div>
+
+    </div>
+
+</section>
+
+            <!-- VEHICLE TELEMETRY -->
+
+            <section class="telemetry-section">
+
+                <h3>Vehicle telemetry</h3>
+
+                <div class="telemetry-grid">
+
+                    <div class="metric-card">
+                        <i data-lucide="gauge"></i>
+                        <span>Speed</span>
+                        <strong id="speedValue">0 km/h</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <i data-lucide="zap"></i>
+                        <span>Efficiency</span>
+                        <strong id="efficiencyValue">5 km/kWh</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <i data-lucide="weight"></i>
+                        <span>Vehicle load</span>
+                        <strong id="loadValue">150 kg</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <i data-lucide="heart-pulse"></i>
+                        <span>Battery health</span>
+                        <strong id="healthValue">96%</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <i data-lucide="thermometer"></i>
+                        <span>Battery temperature</span>
+                        <strong id="temperatureValue">32°C</strong>
+                    </div>
+
+                    <div class="metric-card">
+                        <i data-lucide="cloud-sun"></i>
+                        <span>Climate</span>
+                        <strong id="climateValue">29°C</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- TYRE PRESSURE -->
+
+            <section class="tyre-section">
+
+                <h3>Tyre pressure</h3>
+
+                <div class="tyre-grid">
+
+                    <div class="tyre-reading">
+                        <span>Front left</span>
+                        <strong id="tyreFL">34 PSI</strong>
+                    </div>
+
+                    <div class="tyre-reading">
+                        <span>Front right</span>
+                        <strong id="tyreFR">34 PSI</strong>
+                    </div>
+
+                    <div class="tyre-reading">
+                        <span>Rear left</span>
+                        <strong id="tyreRL">33 PSI</strong>
+                    </div>
+
+                    <div class="tyre-reading">
+                        <span>Rear right</span>
+                        <strong id="tyreRR">33 PSI</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- JOURNEY PREDICTIONS -->
+
+            <section class="prediction-section">
+
+                <h3>Journey predictions</h3>
+
+                <div class="prediction-row">
+                    <span>Remaining distance</span>
+                    <strong id="tripDistance">-- km</strong>
+                </div>
+
+                <div class="prediction-row">
+                    <span>Energy required</span>
+                    <strong id="energyRequired">-- kWh</strong>
+                </div>
+
+                <div class="prediction-row">
+                    <span>Arrival battery</span>
+                    <strong id="arrivalBattery">-- %</strong>
+                </div>
+
+                <div class="prediction-row">
+                    <span>Charging stops</span>
+                    <strong id="chargingStops">--</strong>
+                </div>
+
+                <div class="prediction-row">
+                    <span>Total journey time</span>
+                    <strong id="journeyTime">--</strong>
+                </div>
+
+                <div class="prediction-row">
+                    <span>Energy savings</span>
+                    <strong id="energySavings">-- %</strong>
+                </div>
+
+            </section>
+
+            <!-- EVIS RECOMMENDATION -->
+
+            <section class="recommendation-card">
+
+                <div class="recommendation-heading">
+                    <i data-lucide="brain-circuit"></i>
+                    <h3>EVIS Recommendation</h3>
+                </div>
+
+                <p id="recommendationText" role="status">
+                    Enter your destination to evaluate battery
+                    feasibility and charging requirements.
+                </p>
+
+            </section>
+
+            <!-- CHARGING STATION DETAILS -->
+
+            <section class="charging-section">
+
+                <h3>Recommended charging stops</h3>
+
+                <div id="chargingStationList">
+                    No charging stops calculated.
+                </div>
+
+            </section>
+
+            <footer class="telemetry-footer">
+                <span class="status-dot"></span>
+                <span id="telemetryStatus">
+                    Telemetry not connected
+                </span>
+            </footer>
+
+        </aside>
+
+    </main>
+
+</body>
+
+</html>

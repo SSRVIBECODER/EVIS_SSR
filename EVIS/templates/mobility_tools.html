@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scenario-based EV battery, charging, route-energy and telemetry tools from EVIS.">
+    <title>Mobility Tools | EVIS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modules.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobility-tools.css') }}">
+    <script src="{{ url_for('static', filename='js/modules.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/mobility-tools.js') }}" defer></script>
+</head>
+<body class="module-page mobility-tools-page">
+    <div class="module-transition" id="moduleTransition" aria-hidden="true">
+        <span class="module-transition-brand">EVIS<span>.</span></span>
+    </div>
+    <header class="module-header tools-header">
+        <a href="{{ url_for('home') }}" class="module-brand" aria-label="EVIS home">
+            <span class="brand-mark">EVIS<span>.</span></span>
+        </a>
+        <nav class="module-nav" aria-label="Primary navigation">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('navigate') }}">Navigate</a>
+            <a href="{{ url_for('mobility_tools') }}" class="active" aria-current="page">Mobility Tools</a>
+            <a href="{{ url_for('insights') }}">Insights</a>
+            <a href="{{ url_for('search') }}">Search</a>
+        </nav>
+        <div class="module-actions">
+            <a href="{{ url_for('notifications') }}" class="module-icon" aria-label="Notifications">
+                <i data-lucide="bell"></i><span class="notification-dot"></span>
+            </a>
+            <a href="{{ url_for('profile') }}" class="module-avatar" aria-label="Your profile">AR</a>
+        </div>
+    </header>
+
+    <main class="tools-main">
+        <section class="tools-hero" aria-labelledby="toolsHeroTitle">
+            <div class="tools-hero-copy">
+                <span class="tools-eyebrow"><i data-lucide="activity"></i> EVIS MOBILITY LAB</span>
+                <h1 id="toolsHeroTitle">Engineering Intelligence.<br><em>Simplified.</em></h1>
+                <p>Explore the science behind electric mobility with intelligent battery, charging and energy analysis tools.</p>
+                <div class="tools-hero-actions">
+                    <a class="tools-primary-button" href="#tool-workspace" data-open-tool="range">Open engineering tools <i data-lucide="arrow-down-right"></i></a>
+                    <a class="tools-secondary-button" href="{{ url_for('navigate') }}">Go to navigation <i data-lucide="arrow-up-right"></i></a>
+                </div>
+                <div class="tools-hero-disclaimer"><i data-lucide="info"></i><span>Calculations use scenario inputs and EVIS simulation services, not live vehicle telemetry.</span></div>
+            </div>
+            <div class="tools-hero-visual" aria-label="Illustrative electric SUV">
+                <div class="hero-technical-grid" aria-hidden="true"></div>
+                <img class="tools-hero-vehicle" src="{{ url_for('static', filename='images/hero-suv.png') }}" alt="Illustrative electric SUV">
+                <div class="tools-vehicle-fallback" hidden><i data-lucide="car-front"></i><span>EVIS MOBILITY LAB</span></div>
+                <div class="hero-visual-caption"><span>ENERGY SYSTEMS / 01</span><span><i></i> SCENARIO MODE</span></div>
+            </div>
+        </section>
+
+        <section class="tool-workspace" id="tool-workspace" aria-labelledby="workspaceTitle">
+            <div class="workspace-heading">
+                <div><span class="tools-eyebrow">ENGINEERING WORKSPACES</span><h2 id="workspaceTitle">Choose a tool. Shape a scenario.</h2></div>
+                <div class="recent-tools" id="recentTools" aria-label="Recently opened tools" hidden><span>RECENT</span><div id="recentToolLinks"></div></div>
+            </div>
+            <div class="tool-tabs" role="tablist" aria-label="Mobility engineering tools">
+                <button id="tab-range" class="tool-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-range" data-tool="range"><i data-lucide="battery-charging"></i><span><strong>Battery Range</strong><small>01 / ENERGY</small></span></button>
+                <button id="tab-charging" class="tool-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-charging" data-tool="charging" tabindex="-1"><i data-lucide="zap"></i><span><strong>Charging Planner</strong><small>02 / CHARGING</small></span></button>
+                <button id="tab-routing" class="tool-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-routing" data-tool="routing" tabindex="-1"><i data-lucide="route"></i><span><strong>Route Energy</strong><small>03 / JOURNEY</small></span></button>
+                <button id="tab-simulation" class="tool-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-simulation" data-tool="simulation" tabindex="-1"><i data-lucide="gauge"></i><span><strong>EV Simulator</strong><small>04 / SIMULATION</small></span></button>
+            </div>
+            <p class="tools-status" id="toolsStatus" role="status" aria-live="polite"></p>
+
+            <section id="panel-range" class="tool-panel" role="tabpanel" aria-labelledby="tab-range" data-panel="range">
+                <div class="tool-panel-heading"><div><span class="tools-eyebrow">01 / BATTERY RANGE INTELLIGENCE</span><h3>Understand the energy behind every kilometre.</h3></div><span class="scenario-badge"><i data-lucide="flask-conical"></i> SCENARIO MODEL</span></div>
+                <div class="battery-lab-grid">
+                    <form id="rangeForm" class="engineering-form">
+                        <div class="form-intro"><strong>Vehicle assumptions</strong><span>Adjust inputs to update the prediction.</span></div>
+                        <label class="tool-range-control" for="batteryCapacity"><span>Nominal battery capacity <output id="batteryCapacityOutput">30 kWh</output></span><input id="batteryCapacity" type="range" min="20" max="120" step="1" value="30"></label>
+                        <label class="tool-range-control" for="batterySoc"><span>State of charge <output id="batterySocOutput">20%</output></span><input id="batterySoc" type="range" min="0" max="100" step="1" value="20"></label>
+                        <label class="tool-range-control" for="batteryHealth"><span>Battery state of health <output id="batteryHealthOutput">96%</output></span><input id="batteryHealth" type="range" min="60" max="100" step="1" value="96"></label>
+                        <label class="tool-range-control" for="batteryEfficiency"><span>Energy efficiency <output id="batteryEfficiencyOutput">5 km/kWh</output></span><input id="batteryEfficiency" type="range" min="1" max="10" step=".1" value="5"></label>
+                        <label class="tool-range-control" for="batteryReserve"><span>Protected reserve <output id="batteryReserveOutput">5%</output></span><input id="batteryReserve" type="range" min="0" max="30" step="1" value="5"></label>
+                        <label class="tool-number-control" for="journeyDistance"><span>Planned journey distance</span><span class="number-input-wrap"><input id="journeyDistance" type="number" min="0" max="5000" value="18" required><em>km</em></span></label>
+                        <div class="form-actions"><button class="tools-primary-button" type="submit">Calculate range <i data-lucide="arrow-right"></i></button><span class="form-note">Uses the EVIS battery prediction backend.</span></div>
+                        <p class="inline-status" id="rangeStatus" role="status" aria-live="polite"></p>
+                    </form>
+                    <div class="battery-visual-column">
+                        <div class="battery-vehicle-visual">
+                            <span class="visual-label"><i></i> ILLUSTRATIVE BATTERY ARCHITECTURE</span>
+                            <img src="{{ url_for('static', filename='images/vehicle-wireframe.png.png') }}" alt="Illustrative electric vehicle wireframe" onerror="this.hidden=true; this.nextElementSibling.hidden=false;">
+                            <div class="vehicle-architecture-fallback" hidden><i data-lucide="car-front"></i><span>EV BATTERY SYSTEM</span></div>
+                            <div class="battery-pack-segments" id="batteryPackSegments" role="img" aria-label="Illustrative battery state of charge"></div>
+                            <span class="battery-pack-caption">PACK ENERGY FLOW <small>ILLUSTRATIVE</small></span>
+                        </div>
+                        <div class="soc-gauge-card">
+                            <div class="soc-gauge"><svg viewBox="0 0 140 140" aria-label="Scenario state of charge"><circle class="soc-gauge-track" cx="70" cy="70" r="59"></circle><circle class="soc-gauge-value" id="socGaugeValue" cx="70" cy="70" r="59"></circle></svg><div class="soc-gauge-label"><strong id="socGaugeText">20%</strong><span>STATE OF CHARGE</span></div></div>
+                            <div class="soc-gauge-copy"><span class="tools-eyebrow">BATTERY CONDITION</span><strong id="healthGaugeText">96% <small>SOH</small></strong><p>Illustrative inputs · not live vehicle data</p></div>
+                        </div>
+                    </div>
+                    <div class="battery-results-column">
+                        <div class="result-grid">
+                            <article class="result-metric featured"><span>Estimated range</span><strong id="estimatedRangeResult">-- <small>km</small></strong><em>Available energy · no reserve</em></article>
+                            <article class="result-metric"><span>Reserve-adjusted range</span><strong id="safeRangeResult">-- <small>km</small></strong><em>Reserve protected</em></article>
+                            <article class="result-metric"><span>Effective capacity</span><strong id="effectiveCapacityResult">-- <small>kWh</small></strong><em>Adjusted for battery health</em></article>
+                            <article class="result-metric"><span>Available energy</span><strong id="availableEnergyResult">-- <small>kWh</small></strong><em>Current scenario</em></article>
+                            <article class="result-metric"><span>Journey energy</span><strong id="journeyEnergyResult">-- <small>kWh</small></strong><em>Estimated consumption</em></article>
+                            <article class="result-metric"><span>Arrival battery</span><strong id="arrivalBatteryResult">--</strong><em id="arrivalBatteryNote">Destination feasibility</em></article>
+                        </div>
+                        <div class="energy-distribution">
+                            <div class="distribution-heading"><div><span class="tools-eyebrow">ENERGY DISTRIBUTION</span><strong>Where the energy goes</strong></div><span id="chargingRequiredBadge" class="energy-status-badge">CALCULATING</span></div>
+                            <div class="energy-row"><span>Journey</span><div class="energy-track"><i id="journeyEnergyBar"></i></div><strong id="journeyEnergyBarValue">--</strong></div>
+                            <div class="energy-row"><span>Reserve</span><div class="energy-track reserve-track"><i id="reserveEnergyBar"></i></div><strong id="reserveEnergyBarValue">--</strong></div>
+                            <div class="energy-row"><span>Remaining</span><div class="energy-track remaining-track"><i id="remainingEnergyBar"></i></div><strong id="remainingEnergyBarValue">--</strong></div>
+                            <p id="rangeRecommendation" class="range-recommendation">Adjust the scenario to evaluate destination feasibility.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="panel-charging" class="tool-panel" role="tabpanel" aria-labelledby="tab-charging" data-panel="charging" hidden>
+                <div class="tool-panel-heading"><div><span class="tools-eyebrow">02 / CHARGING INTELLIGENCE</span><h3>Estimate a charging session. Search recorded stations.</h3></div><span class="scenario-badge"><i data-lucide="plug-zap"></i> AVAILABILITY UNVERIFIED</span></div>
+                <div class="charging-lab-grid">
+                    <form id="chargeForm" class="engineering-form charging-form">
+                        <div class="form-intro"><strong>Session parameters</strong><span>Constant-power estimate; charge taper is not modelled.</span></div>
+                        <div class="form-field-grid">
+                            <label for="chargeSoc">Current SOC <span class="number-input-wrap"><input id="chargeSoc" type="number" min="0" max="100" value="20" required><em>%</em></span></label>
+                            <label for="chargeTarget">Target SOC <span class="number-input-wrap"><input id="chargeTarget" type="number" min="0" max="100" value="80" required><em>%</em></span></label>
+                            <label for="chargeCapacity">Battery capacity <span class="number-input-wrap"><input id="chargeCapacity" type="number" min="1" value="30" required><em>kWh</em></span></label>
+                            <label for="chargeHealth">Battery health <span class="number-input-wrap"><input id="chargeHealth" type="number" min="1" max="100" value="96" required><em>%</em></span></label>
+                        </div>
+                        <label class="select-field" for="chargerPower">Charger power<select id="chargerPower"><option value="7">7 kW · AC</option><option value="11">11 kW · AC</option><option value="30" selected>30 kW · DC</option><option value="50">50 kW · DC</option><option value="150">150 kW · DC</option></select></label>
+                        <button class="tools-primary-button" type="submit">Estimate session <i data-lucide="arrow-right"></i></button>
+                        <p class="inline-status" id="chargeStatus" role="status" aria-live="polite"></p>
+                    </form>
+                    <div class="charge-estimate-card"><span class="tools-eyebrow">SESSION ESTIMATE</span><strong id="chargeDurationResult">--<small> min</small></strong><p id="chargeSummary">Enter a target charge level to estimate energy and duration.</p><div class="charge-energy-line"><span>Energy to add</span><strong id="chargeEnergyResult">-- kWh</strong></div><div class="charge-energy-line"><span>Effective capacity</span><strong id="chargeEffectiveResult">-- kWh</strong></div><small class="model-caveat">Simulation only · real time varies with vehicle, charger and charge taper.</small></div>
+                </div>
+                <div class="station-search-block">
+                    <div class="station-search-heading"><div><span class="tools-eyebrow">LOCAL STATION SNAPSHOT</span><h4>Search recorded charging locations</h4></div><span id="stationDatasetCount" class="dataset-count">648 records · live status unverified</span></div>
+                    <form id="stationSearchForm" class="station-search-form" role="search"><i data-lucide="search"></i><input id="stationSearchInput" type="search" placeholder="Search station, operator or connector" aria-label="Search charging stations" autocomplete="off"><button type="submit" class="tools-secondary-button">Search stations</button></form>
+                    <p class="inline-status" id="stationSearchStatus" role="status" aria-live="polite">Searches the complete local station snapshot.</p>
+                    <div class="station-results" id="stationResults" aria-live="polite"></div>
+                    <div class="station-pagination" id="stationPagination" hidden><button class="tools-quiet-button" id="previousStationPage" type="button" disabled>Previous</button><span id="stationPageLabel"></span><button class="tools-quiet-button" id="nextStationPage" type="button" disabled>Next</button></div>
+                    <a class="inline-tool-link" href="{{ url_for('search') }}">Open unified EVIS search <i data-lucide="arrow-up-right"></i></a>
+                </div>
+            </section>
+
+            <section id="panel-routing" class="tool-panel" role="tabpanel" aria-labelledby="tab-routing" data-panel="routing" hidden>
+                <div class="tool-panel-heading"><div><span class="tools-eyebrow">03 / ROUTE ENERGY ANALYSIS</span><h3>Compare road routes with battery context.</h3></div><span class="scenario-badge"><i data-lucide="map"></i> OSRM ROUTING</span></div>
+                <div class="routing-lab-grid">
+                    <form id="routeForm" class="engineering-form route-form">
+                        <div class="form-intro"><strong>Journey locations</strong><span>Choose Photon results so coordinates are explicit.</span></div>
+                        <label class="location-input-label" for="routeOrigin">Origin</label><div class="place-autocomplete"><input id="routeOrigin" type="search" placeholder="Search a city or address" autocomplete="off" required aria-controls="originSuggestions" aria-autocomplete="list"><div class="place-suggestions" id="originSuggestions" role="listbox" hidden></div></div>
+                        <label class="location-input-label" for="routeDestination">Destination</label><div class="place-autocomplete"><input id="routeDestination" type="search" placeholder="Search a destination" autocomplete="off" required aria-controls="destinationSuggestions" aria-autocomplete="list"><div class="place-suggestions" id="destinationSuggestions" role="listbox" hidden></div></div>
+                        <button class="tools-primary-button" type="submit">Compare route energy <i data-lucide="arrow-right"></i></button>
+                        <p class="inline-status" id="routeStatus" role="status" aria-live="polite">Uses existing EVIS road-routing and Photon location services.</p>
+                    </form>
+                    <div class="route-context-card"><span class="tools-eyebrow">VEHICLE SCENARIO</span><div><span>State of charge</span><strong id="routeSocContext">20%</strong></div><div><span>Battery health</span><strong id="routeHealthContext">96%</strong></div><div><span>Efficiency</span><strong id="routeEfficiencyContext">5 km/kWh</strong></div><small>Uses the shared Battery Range scenario.</small></div>
+                </div>
+                <div class="route-results" id="routeResults" aria-live="polite"></div>
+                <a class="inline-tool-link" href="{{ url_for('navigate') }}">Open full MapLibre navigation <i data-lucide="arrow-up-right"></i></a>
+            </section>
+
+            <section id="panel-simulation" class="tool-panel" role="tabpanel" aria-labelledby="tab-simulation" data-panel="simulation" hidden>
+                <div class="tool-panel-heading"><div><span class="tools-eyebrow">04 / EV DRIVE SIMULATOR</span><h3>Run a controlled, battery-aware drive scenario.</h3></div><span class="scenario-badge"><i data-lucide="activity"></i> SIMULATED TELEMETRY</span></div>
+                <div class="simulator-grid">
+                    <form id="simulationForm" class="engineering-form"><div class="form-intro"><strong>Drive cycle</strong><span>Range assumptions are shared with tool 01.</span></div><label class="tool-number-control" for="simulationDistance"><span>Scenario distance</span><span class="number-input-wrap"><input id="simulationDistance" type="number" min="0" max="5000" value="40" required><em>km</em></span></label><label class="tool-number-control" for="simulationSpeed"><span>Average speed assumption</span><span class="number-input-wrap"><input id="simulationSpeed" type="number" min="1" max="200" value="50" required><em>km/h</em></span></label><div class="form-actions"><button class="tools-primary-button" type="submit">Run drive simulation <i data-lucide="play"></i></button><button class="tools-quiet-button" id="resetSimulation" type="button">Reset</button></div><p class="inline-status" id="simulationStatus" role="status" aria-live="polite">Run a battery prediction to animate this scenario.</p></form>
+                    <div class="drive-simulation-card"><div class="simulation-vehicle-line"><span>START</span><div class="simulation-track"><i id="simulationProgress"></i><span id="simulationVehicleMarker"><i data-lucide="car-front"></i></span></div><span>END</span></div><div class="simulation-battery-row"><div class="simulation-gauge"><svg viewBox="0 0 116 116"><circle class="simulation-gauge-track" cx="58" cy="58" r="49"></circle><circle class="simulation-gauge-value" id="simulationGaugeValue" cx="58" cy="58" r="49"></circle></svg><strong id="simulationSocResult">--%</strong></div><div class="simulation-outcome"><span class="tools-eyebrow">PREDICTED OUTCOME</span><strong id="simulationOutcome">Awaiting scenario</strong><p id="simulationOutcomeNote">No live vehicle is connected to this simulator.</p><div><span>Energy required</span><b id="simulationEnergyResult">-- kWh</b></div><div><span>Est. drive time</span><b id="simulationTimeResult">--</b></div></div></div></div>
+                </div>
+                <div class="telemetry-snapshot"><div class="station-search-heading"><div><span class="tools-eyebrow">EVIS SIMULATOR SNAPSHOT</span><h4>Illustrative telemetry</h4></div><button class="tools-secondary-button" type="button" id="refreshTelemetry">Refresh snapshot</button></div><p class="model-caveat">Generated by the EVIS simulator API. These are not measurements from a connected vehicle.</p><div class="telemetry-grid"><div><span>Battery</span><strong id="telemetryBattery">--</strong></div><div><span>Battery health</span><strong id="telemetryHealth">--</strong></div><div><span>Efficiency</span><strong id="telemetryEfficiency">--</strong></div><div><span>Speed</span><strong id="telemetrySpeed">--</strong></div><div><span>Battery temperature</span><strong id="telemetryTemperature">--</strong></div><div><span>Snapshot time</span><strong id="telemetryTimestamp">--</strong></div></div><p class="inline-status" id="telemetryStatus" role="status" aria-live="polite">Refresh to request a simulated telemetry snapshot.</p></div>
+            </section>
+        </section>
+    </main>
+</body>
+</html>
