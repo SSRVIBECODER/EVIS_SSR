@@ -11,16 +11,30 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Extract project
+      - name: Locate and extract ZIP
         run: |
-          unzip -n EVIS.zip -d EVIS
+          ls -lah
+          ZIP=$(find . -maxdepth 1 -iname "*.zip" -type f | head -n 1)
+
+          if [ -z "$ZIP" ]; then
+            echo "ERROR: No ZIP file found"
+            exit 1
+          fi
+
+          echo "Extracting $ZIP"
+          unzip -t "$ZIP"
+          unzip -n "$ZIP" -d EVIS
 
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add EVIS/
-          git commit -m "Extract EVIS project"
-          git push
+          if git diff --cached --quiet; then
+            echo "No new files to commit"
+          else
+            git commit -m "Extract EVIS project"
+            git push
+          fi
